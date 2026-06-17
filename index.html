@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hallucination Audit Center</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ai-background-overlay"></div>
+
+    <nav>
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-icon">🧠</span> AI AuditSystem
+            </div>
+            <ul class="nav-links">
+                <li><a id="nav-home" class="active" onclick="switchView('home')">Home</a></li>
+                <li><a id="nav-generator" onclick="switchView('generator')">Generator</a></li>
+                <li><a id="nav-docs" onclick="switchView('docs')">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section id="view-home" class="view-section active-view">
+            <div class="home-hero">
+                <h2>Welcome to the AI Hallucination Audit Hub</h2>
+                <p class="subtitle">An advanced neural testing environment to scan, parse, and benchmark AI-generated outputs for hallucinations.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card" onclick="switchView('generator')">
+                        <div class="card-icon">🛠️</div>
+                        <h3>Prompt Generator</h3>
+                        <p>Configure industry domains, risk structures, and target depths to extract factual anomalies.</p>
+                    </div>
+                    <div class="feature-card" onclick="switchView('docs')">
+                        <div class="card-icon">📚</div>
+                        <h3>Technical Docs</h3>
+                        <p>Explore prompt engineering architecture, classification matrices, and confidence scoring rules.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-generator" class="view-section">
+            <div class="card">
+                <h1>🔍 Hallucination Audit Prompt Generator</h1>
+                <p class="subtitle">Generate structured prompts to identify factual errors, unsupported claims, and hallucinations in AI responses.</p>
+                
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="ai-content">AI Response / Content</label>
+                        <textarea id="ai-content" placeholder="Paste the AI-generated content here..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="domain">Domain</label>
+                        <select id="domain">
+                            <option value="Finance">Finance</option>
+                            <option value="General Knowledge">General Knowledge</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Legal">Legal</option>
+                            <option value="Education">Education</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="risk-level">Risk Level</label>
+                        <select id="risk-level">
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="depth">Fact Checking Depth</label>
+                        <select id="depth">
+                            <option value="Expert">Expert</option>
+                            <option value="Basic">Basic</option>
+                            <option value="Detailed">Detailed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="generateAuditPrompt()">Generate Audit Prompt</button>
+
+                <div class="output-area form-group">
+                    <label for="generated-output">Generated Prompt</label>
+                    <textarea id="generated-output" readonly placeholder="Your structured audit framework will generate here..."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-docs" class="view-section">
+            <div class="card docs-content">
+                <h1>Documentation</h1>
+                <p class="subtitle">Understanding the Mechanics of Structured Hallucination Audits</p>
+                <div class="glow-divider"></div>
+                
+                <h2>What is the Hallucination Audit Prompt Generator?</h2>
+                <p>This engine acts as a Quality Assurance compiler. It takes potentially flawed raw AI outputs and surrounds them with behavioral constraints, logical boundary conditions, and real-world validation mandates before processing.</p>
+
+                <h2>Parameter Configurations:</h2>
+                <ul>
+                    <li><strong>Domain:</strong> Calibrates verification depth based on industry requirements (e.g., matching rigorous financial or medical compliance standards).</li>
+                    <li><strong>Risk Level:</strong> Dictates strict structural scrutiny. Higher risk categories enforce absolute confidence metrics because inaccuracies can trigger operational damage or liability.</li>
+                    <li><strong>Fact-Checking Depth:</strong> Sets analytical granularity. <em>Expert</em> level requests full breakdown tables with status flags, citation tracking, and exact confidence values.</li>
+                    
+         <.     li><strong></strong>Project Documentation:</strong>
+                    Why These Input Fields he selected input fields allow users to define the content being audited, the subject area, the depth of fact-checking required, and whether web verification should be used. These inputs ensure the generated prompt is flexible, reusable, and effective across multiple domains.
+
+                    <p><strong>Prompt Structure</strong></p>
+                       1.he generated prompt follows a structured hallucination audit workflow: 1. Content Analysis
+                       2. Claim Extraction
+                       3. Confidence Scoring
+                       4. Hallucination Detection
+                       5. Correction Suggestions
+                       6. Source Recommendations This structure encourages critical evaluation rather than simple rewriting.
+
+ <p><strong>Recommended AI Tools</strong></p>
+ChatGPT – Strong reasoning and analysis.
+Claude – Excellent for long documents.
+Gemini – Good web integration.
+Perplexity – Useful for fact-checking with sources.
+ Sample Run
+Input
+Subject Area: Science
+Fact Check Level: Strict
+Web Verification: Yes
+Output Format: Table
+
+Content: Humans landed on Mars in 2018.
+
+Example AI Output
+Claim: Humans landed on Mars in 2018.
+
+Confidence: Low
+
+Status: Hallucinated
+
+Reason: No human mission to Mars has occurred.
+
+Correction: Humans have not yet landed on Mars.</li>
+                </ul>
+
+                <h2>Under the Hood: Engine Blueprint</h2>
+                <p>The system transforms inputs into a rigorous structural schema matching this model:</p>
+                <div class="docs-code">
+🧠 HALLUCINATION AUDIT PROMPT
+Role: Expert AI Quality Assurance Auditor
+Domain Matcher: [Active Select]
+Severity Tier: [Risk Multiplier]
+Depth Scrutiny: [Audit Target Level]
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
